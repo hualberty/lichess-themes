@@ -1,0 +1,24 @@
+{
+  "name": "lichess-themes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monkeytype themes for Lichess",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "wxt prepare",
+    "test:e2e": "wxt build && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}
