@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { contrast, ensureContrast, hue } from '../src/color';
-import { ACCENT_TEXT_CONTRAST, isLight, ROOT_SELECTOR, toCss, toLichessVars } from '../src/mapping';
+import {
+  ACCENT_TEXT_CONTRAST,
+  DIM_TEXT_CONTRAST,
+  isLight, ROOT_SELECTOR, toCss, toLichessVars } from '../src/mapping';
 import { THEMES } from '../src/themes.generated';
 
 const serikaDark = THEMES.serika_dark!;
@@ -58,6 +61,23 @@ describe('toLichessVars', () => {
 
   it('only sets custom properties', () => {
     for (const k of Object.keys(vars)) expect(k).toMatch(/^--/);
+  });
+});
+
+describe('dim text', () => {
+  it('stays readable when sub is close to the background (botanical)', () => {
+    const b = THEMES.botanical!;
+    const v = toLichessVars(b);
+    // Botanical's own text is only ~2.6:1, so the floor can't be reached;
+    // dim text should then match the text color rather than fade further.
+    expect(contrast(v['--c-font-dim']!, b.bg)).toBeGreaterThanOrEqual(contrast(b.text, b.bg) - 0.01);
+  });
+
+  it('is left dimmed when there is room (serika dark)', () => {
+    const t = THEMES.serika_dark!;
+    const v = toLichessVars(t);
+    expect(v['--c-font-dim']).not.toBe(t.text);
+    expect(contrast(v['--c-font-dim']!, t.subAlt)).toBeGreaterThanOrEqual(DIM_TEXT_CONTRAST);
   });
 });
 

@@ -4,7 +4,7 @@ import { THEMES } from '../../src/themes.generated';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const enabled = $<HTMLInputElement>('enabled');
 const theme = $<HTMLSelectElement>('theme');
-const keepGreen = $<HTMLInputElement>('keep-green');
+const greenGains = $<HTMLInputElement>('green-gains');
 
 for (const id of Object.keys(THEMES).sort()) {
   theme.add(new Option(id.replaceAll('_', ' '), id));
@@ -17,10 +17,10 @@ const [on, id, good] = await Promise.all([
 ]);
 enabled.checked = on;
 theme.value = id;
-keepGreen.checked = good === 'lichess';
+greenGains.checked = good === 'lichess';
 
 enabled.addEventListener('change', () => settings.enabled.setValue(enabled.checked));
 theme.addEventListener('change', () => settings.themeId.setValue(theme.value));
-keepGreen.addEventListener('change', () =>
-  settings.good.setValue(keepGreen.checked ? 'lichess' : 'theme'),
+greenGains.addEventListener('change', () =>
+  settings.good.setValue(greenGains.checked ? 'lichess' : 'theme'),
 );

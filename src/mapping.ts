@@ -1,10 +1,12 @@
-import { ensureContrast, hue, luminance } from './color';
+import { ensureContrast, hue, luminance, mixHex } from './color';
 import type { MonkeytypeTheme } from './theme';
 
 export interface MappingOptions {
   /**
-   * Lichess's green ("good": rating gains, the engine toggle and progress bar,
-   * wins). 'theme' uses the theme's main color; 'lichess' keeps the green.
+   * Lichess's green ("good"). Shown in the popup as "Green for rating gains",
+   * the place it matters most, but it also covers wins, the online dot and the
+   * engine toggle and progress bar. 'theme' uses the theme's main color;
+   * 'lichess' keeps the green.
    */
   good: 'theme' | 'lichess';
 }
@@ -21,6 +23,15 @@ const LICHESS_GOOD = 'hsl(88 62% 37%)';
  * themes whose accent falls short (e.g. yellow on light grey) are adjusted.
  */
 export const ACCENT_TEXT_CONTRAST = 3;
+
+/**
+ * Minimums for dimmed text (menus, sidebar labels) and the dimmest text
+ * (placeholders, hints). Lichess's own dark theme is around 6:1 and 3.5:1.
+ * Without these, themes whose `sub` color sits close to the background (e.g.
+ * botanical) make menus nearly invisible. Capped at the theme's own text color.
+ */
+export const DIM_TEXT_CONTRAST = 4.5;
+export const DIMMER_TEXT_CONTRAST = 3;
 
 /** Mix `a` with `pct`% of `b`, resolved by the browser. */
 const mix = (a: string, b: string, pct: number) =>
@@ -48,7 +59,10 @@ export function toLichessVars(
   const panel = t.subAlt;
   const accentText = (c: string) =>
     ensureContrast(c, [t.bg, panel], t.text, ACCENT_TEXT_CONTRAST);
+  const readable = (c: string, min: number) => ensureContrast(c, [t.bg, panel], t.text, min);
   const main = accentText(t.main);
+  const dim = readable(mixHex(t.text, t.sub, 0.5), DIM_TEXT_CONTRAST);
+  const dimmer = readable(t.sub, DIMMER_TEXT_CONTRAST);
   const good = opts.good === 'theme' ? main : LICHESS_GOOD;
   return {
     '---site-hue': `${hue(t.bg)}deg`,
@@ -79,9 +93,9 @@ export function toLichessVars(
     '--c-header-dropdown': t.text,
     '--c-font-clear': t.text,
     '--c-font-clearer': t.text,
-    '--c-font-dim': mix(t.text, t.sub, 50),
-    '--c-font-page': mix(t.text, t.sub, 50),
-    '--c-font-dimmer': t.sub,
+    '--c-font-dim': dim,
+    '--c-font-page': dim,
+    '--c-font-dimmer': dimmer,
     '--c-shade': t.sub,
 
     // Borders
