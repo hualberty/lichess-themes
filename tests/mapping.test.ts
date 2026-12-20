@@ -23,6 +23,21 @@ describe('toLichessVars', () => {
     expect(vars['--c-bad']).toBe(serikaDark.error);
   });
 
+  it("uses the theme's main color for Lichess's green by default", () => {
+    expect(vars['--c-good']).toBe(serikaDark.main);
+    expect(vars['--c-secondary']).toBe(serikaDark.main);
+  });
+
+  it("can keep Lichess's green", () => {
+    const v = toLichessVars(serikaDark, { good: 'lichess' });
+    expect(v['--c-good']).toBe('hsl(88 62% 37%)');
+    expect(v['--c-secondary']).toBe('hsl(88 62% 37%)');
+  });
+
+  it('keeps good-move annotations green either way', () => {
+    expect(vars['--c-good-move']).toBe('hsl(88 62% 37%)');
+  });
+
   it('only sets custom properties', () => {
     for (const k of Object.keys(vars)) expect(k).toMatch(/^--/);
   });

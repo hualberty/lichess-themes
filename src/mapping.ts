@@ -1,5 +1,18 @@
 import type { MonkeytypeTheme } from './theme';
 
+export interface MappingOptions {
+  /**
+   * Lichess's green ("good": rating gains, the engine toggle and progress bar,
+   * wins). 'theme' uses the theme's main color; 'lichess' keeps the green.
+   */
+  good: 'theme' | 'lichess';
+}
+
+export const DEFAULT_OPTIONS: MappingOptions = { good: 'theme' };
+
+/** Lichess's own green (ui/lib/css/theme/_theme.default.scss). */
+const LICHESS_GOOD = 'hsl(88 62% 37%)';
+
 /** Mix `a` with `pct`% of `b`, resolved by the browser. */
 const mix = (a: string, b: string, pct: number) =>
   `color-mix(in oklab, ${a}, ${b} ${pct}%)`;
@@ -24,8 +37,12 @@ export function hue(hex: string): number {
  * color-mix() follow automatically; ones built from fixed lightness values are
  * set here explicitly.
  */
-export function toLichessVars(t: MonkeytypeTheme): Record<string, string> {
+export function toLichessVars(
+  t: MonkeytypeTheme,
+  opts: MappingOptions = DEFAULT_OPTIONS,
+): Record<string, string> {
   const panel = t.subAlt;
+  const good = opts.good === 'theme' ? t.main : LICHESS_GOOD;
   return {
     '---site-hue': `${hue(t.bg)}deg`,
 
@@ -72,6 +89,13 @@ export function toLichessVars(t: MonkeytypeTheme): Record<string, string> {
     '--c-accent': t.caret,
     '--c-over': t.bg,
     '--c-bad': t.error,
+
+    // "Good" colors. --c-good-move marks good moves in analysis; it normally
+    // follows --c-good, but it stays green so it can't be confused with the
+    // yellow-orange used for mistakes.
+    '--c-good': good,
+    '--c-secondary': good,
+    '--c-good-move': LICHESS_GOOD,
   };
 }
 
