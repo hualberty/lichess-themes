@@ -7,6 +7,10 @@ Informational only: every theme is offered either way.
   the two). Below 4.5 is hard to read for body text; that comes from the theme.
 - **Panels adjusted**: the theme's panel color (`subAlt`) made text harder
   to read than on the page, so panels were moved toward the page color.
+- **Panels close to page**: the theme's panel color is closer to its page
+  color (OKLab distance under 0.022) than serika dark's (0.024, the closest
+  checked by eye and fine), so boxes like the lobby's
+  time-control tiles may be hard to see. That's the theme's own colors.
 - **Accent**: contrast of the theme's main color against its page. Links are
   adjusted when it's below 3.
 - **Gain/loss similar**: the rating-gain and rating-loss colors could be
@@ -16,8 +20,9 @@ Informational only: every theme is offered either way.
   its colors are used here.
 
 Totals: 187 themes, 55 light, 132 dark;
-32 with low text contrast; 47 with
-links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
+33 with low text contrast; 47 with
+links adjusted; 4 with panels adjusted;
+4 with panels close to the page; 60 with similar gain/loss colors;
 52 with Monkeytype CSS.
 
 | Theme | Base | Text | Accent | Notes |
@@ -31,13 +36,13 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | anti_hero | dark | 14.6 | 11.4 |  |
 | arch | dark | 15.9 | 8.9 |  |
 | aurora | dark | 18.0 | 11.1 | has Monkeytype CSS |
-| beach | light | 4.2 | 1.5 | low text contrast, links adjusted, panels adjusted, has Monkeytype CSS |
+| beach | light | 3.6 | 1.5 | low text contrast, links adjusted, gain/loss similar, has Monkeytype CSS |
 | bento | dark | 11.2 | 4.7 | gain/loss similar |
 | bingsu | dark | 1.9 | 2.3 | low text contrast, links adjusted, has Monkeytype CSS |
 | bliss | dark | 12.8 | 10.6 |  |
 | blue_dolphin | dark | 7.1 | 9.1 | gain/loss similar |
 | blueberry_dark | dark | 6.5 | 9.4 | has Monkeytype CSS |
-| blueberry_light | light | 3.1 | 4.7 | low text contrast, panels adjusted, has Monkeytype CSS |
+| blueberry_light | light | 2.4 | 4.7 | low text contrast, gain/loss similar, has Monkeytype CSS |
 | botanical | dark | 2.6 | 2.6 | low text contrast, gain/loss similar |
 | bouquet | dark | 7.2 | 5.6 | gain/loss similar |
 | breeze | light | 6.6 | 3.4 | gain/loss similar |
@@ -48,7 +53,7 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | catppuccin | dark | 11.3 | 8.1 | has Monkeytype CSS |
 | chaos_theory | dark | 13.0 | 7.7 | gain/loss similar, has Monkeytype CSS |
 | cheesecake | light | 9.6 | 7.3 | has Monkeytype CSS |
-| cherry_blossom | dark | 8.0 | 3.7 |  |
+| cherry_blossom | dark | 8.0 | 3.7 | panels close to page |
 | comfy | dark | 6.1 | 4.8 |  |
 | copper | dark | 8.4 | 3.0 | links adjusted, gain/loss similar |
 | creamsicle | dark | 2.1 | 2.1 | low text contrast |
@@ -69,23 +74,23 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | dots | dark | 16.6 | 18.2 | has Monkeytype CSS |
 | dracula | dark | 13.4 | 5.9 | has Monkeytype CSS |
 | drowning | dark | 5.4 | 3.5 |  |
-| dualshot | light | 3.4 | 3.4 | low text contrast, panels adjusted, gain/loss similar, has Monkeytype CSS |
+| dualshot | light | 2.7 | 3.4 | low text contrast, gain/loss similar, has Monkeytype CSS |
 | earthsong | dark | 9.5 | 4.1 |  |
 | everblush | dark | 10.4 | 9.4 |  |
-| evil_eye | light | 4.3 | 3.7 | low text contrast, panels adjusted |
+| evil_eye | light | 3.8 | 3.7 | low text contrast |
 | ez_mode | dark | 5.5 | 2.0 | links adjusted, has Monkeytype CSS |
 | fire | dark | 18.9 | 3.0 | links adjusted, has Monkeytype CSS |
 | fledgling | dark | 8.3 | 4.3 | gain/loss similar |
 | fleuriste | light | 7.4 | 3.6 |  |
 | floret | dark | 11.1 | 11.9 | gain/loss similar |
-| froyo | light | 3.0 | 3.0 | low text contrast, panels adjusted, gain/loss similar, has Monkeytype CSS |
+| froyo | light | 2.6 | 3.0 | low text contrast, gain/loss similar, has Monkeytype CSS |
 | frozen_llama | dark | 1.3 | 5.4 | low text contrast |
 | fruit_chew | light | 8.5 | 7.8 | has Monkeytype CSS |
-| fundamentals | light | 4.0 | 1.7 | low text contrast, links adjusted, panels adjusted, gain/loss similar, has Monkeytype CSS |
+| fundamentals | light | 3.3 | 1.7 | low text contrast, links adjusted, gain/loss similar, has Monkeytype CSS |
 | future_funk | dark | 13.9 | 13.9 | has Monkeytype CSS |
 | github | dark | 10.4 | 7.2 |  |
-| godspeed | light | 4.5 | 1.6 | links adjusted, panels adjusted |
-| graen | dark | 4.0 | 4.0 | low text contrast, panels adjusted, gain/loss similar, has Monkeytype CSS |
+| godspeed | light | 4.1 | 1.6 | low text contrast, links adjusted, panels adjusted |
+| graen | dark | 3.5 | 4.0 | low text contrast, gain/loss similar, has Monkeytype CSS |
 | grand_prix | dark | 4.6 | 5.6 |  |
 | grape | dark | 17.8 | 7.8 | has Monkeytype CSS |
 | gruvbox_dark | dark | 10.7 | 5.9 |  |
@@ -103,7 +108,7 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | iv_clover | light | 4.9 | 3.7 | gain/loss similar |
 | iv_spade | dark | 10.9 | 7.1 |  |
 | joker | dark | 14.7 | 11.3 |  |
-| laser | dark | 12.7 | 5.0 |  |
+| laser | dark | 12.7 | 5.0 | panels close to page |
 | lavender | light | 5.2 | 1.8 | links adjusted, gain/loss similar, has Monkeytype CSS |
 | leather | dark | 3.6 | 3.6 | low text contrast, gain/loss similar |
 | lil_dragon | light | 8.9 | 3.6 | links adjusted, gain/loss similar, has Monkeytype CSS |
@@ -111,7 +116,7 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | lime | dark | 2.3 | 1.8 | low text contrast, links adjusted, gain/loss similar |
 | luna | dark | 12.0 | 6.2 |  |
 | macroblank | light | 9.8 | 3.5 | gain/loss similar |
-| magic_girl | light | 2.9 | 1.7 | low text contrast, links adjusted, panels adjusted, gain/loss similar |
+| magic_girl | light | 2.6 | 1.7 | low text contrast, links adjusted, gain/loss similar |
 | mashu | dark | 11.3 | 2.8 | links adjusted |
 | matcha_moccha | dark | 8.3 | 5.1 |  |
 | material | dark | 9.6 | 7.1 |  |
@@ -119,7 +124,7 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | menthol | dark | 2.3 | 2.3 | low text contrast, gain/loss similar |
 | metaverse | dark | 12.8 | 3.2 | gain/loss similar |
 | metropolis | dark | 14.1 | 7.9 | has Monkeytype CSS |
-| mexican | dark | 1.6 | 3.2 | low text contrast, panels adjusted |
+| mexican | dark | 1.5 | 3.2 | low text contrast |
 | miami | dark | 2.7 | 1.9 | low text contrast, links adjusted, gain/loss similar |
 | miami_nights | dark | 17.7 | 5.4 |  |
 | midnight | dark | 7.7 | 4.2 |  |
@@ -139,7 +144,7 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | nebula | dark | 4.3 | 3.1 | low text contrast, gain/loss similar |
 | night_runner | dark | 13.1 | 15.0 |  |
 | nord | dark | 9.2 | 7.3 |  |
-| nord_light | light | 1.8 | 1.8 | low text contrast, panels adjusted |
+| nord_light | light | 1.5 | 1.8 | low text contrast |
 | norse | dark | 7.2 | 2.2 | links adjusted |
 | oblivion | dark | 10.3 | 4.9 | has Monkeytype CSS |
 | olive | light | 7.7 | 2.5 | links adjusted |
@@ -149,7 +154,7 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | pale_nimbus | dark | 7.1 | 8.5 |  |
 | paper | light | 7.2 | 8.4 |  |
 | passion_fruit | dark | 7.6 | 5.0 |  |
-| pastel | light | 3.3 | 1.7 | low text contrast, links adjusted, panels adjusted, gain/loss similar |
+| pastel | light | 2.7 | 1.7 | low text contrast, links adjusted, gain/loss similar |
 | peach_blossom | dark | 8.6 | 6.7 |  |
 | peaches | light | 5.1 | 2.1 | links adjusted, gain/loss similar |
 | phantom | dark | 9.0 | 8.3 | has Monkeytype CSS |
@@ -183,7 +188,7 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | solarized_osaka | dark | 13.6 | 5.9 | has Monkeytype CSS |
 | sonokai | dark | 10.5 | 7.6 |  |
 | spiderman | dark | 15.1 | 4.3 |  |
-| stealth | dark | 1.9 | 1.9 | low text contrast, panels adjusted, has Monkeytype CSS |
+| stealth | dark | 1.7 | 1.9 | low text contrast, has Monkeytype CSS |
 | strawberry | dark | 2.5 | 2.5 | low text contrast, gain/loss similar |
 | striker | dark | 6.6 | 6.6 |  |
 | suisei | dark | 6.7 | 7.3 | has Monkeytype CSS |
@@ -196,16 +201,16 @@ links adjusted; 18 with panels adjusted; 58 with similar gain/loss colors;
 | terra | dark | 14.7 | 9.3 | gain/loss similar |
 | terrazzo | light | 8.2 | 2.4 | links adjusted, gain/loss similar, has Monkeytype CSS |
 | terror_below | dark | 13.9 | 6.5 |  |
-| tiramisu | light | 3.8 | 1.6 | low text contrast, links adjusted, panels adjusted, gain/loss similar |
+| tiramisu | light | 3.5 | 1.6 | low text contrast, links adjusted, gain/loss similar |
 | trackday | dark | 5.4 | 2.2 | links adjusted, gain/loss similar, has Monkeytype CSS |
 | trance | dark | 15.4 | 4.6 | has Monkeytype CSS |
 | tron_orange | dark | 4.6 | 13.5 | panels adjusted |
 | vaporwave | dark | 1.9 | 1.3 | low text contrast, links adjusted |
 | vesper | dark | 17.0 | 12.6 | gain/loss similar |
-| vesper_light | light | 20.0 | 2.8 | links adjusted, gain/loss similar |
+| vesper_light | light | 20.0 | 2.8 | links adjusted, panels close to page, gain/loss similar |
 | viridescent | dark | 11.4 | 7.6 |  |
 | voc | dark | 14.7 | 12.2 |  |
-| vscode | dark | 11.2 | 3.7 |  |
+| vscode | dark | 11.2 | 3.7 | panels close to page |
 | watermelon | dark | 5.6 | 3.1 | links adjusted, gain/loss similar |
 | wavez | dark | 11.5 | 8.6 |  |
-| witch_girl | light | 3.7 | 3.7 | low text contrast, panels adjusted, gain/loss similar |
+| witch_girl | light | 3.1 | 3.7 | low text contrast, gain/loss similar |

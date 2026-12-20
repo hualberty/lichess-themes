@@ -2,7 +2,7 @@
 // problems. Run with `npm run report`. It doesn't hide or change any theme.
 import { writeFileSync } from 'node:fs';
 import { it } from 'vitest';
-import { contrast, looksAlike } from '../src/color';
+import { colorDistance, contrast, looksAlike } from '../src/color';
 import { isLight, panelColor, toLichessVars } from '../src/mapping';
 import { THEMES } from '../src/themes.generated';
 
@@ -19,6 +19,7 @@ it.skipIf(!process.env.REPORT)('theme report', () => {
         textContrast < 4.5 ? 'low text contrast' : '',
         v['--c-link'] !== t.main ? 'links adjusted' : '',
         panel !== t.subAlt ? 'panels adjusted' : '',
+        colorDistance(panel, t.bg) < 0.022 ? 'panels close to page' : '',
         looksAlike(v['--c-good']!, v['--c-bad']!) ? 'gain/loss similar' : '',
         t.hasCss ? 'has Monkeytype CSS' : '',
       ].filter(Boolean);
@@ -34,6 +35,10 @@ Informational only: every theme is offered either way.
   the two). Below 4.5 is hard to read for body text; that comes from the theme.
 - **Panels adjusted**: the theme's panel color (\`subAlt\`) made text harder
   to read than on the page, so panels were moved toward the page color.
+- **Panels close to page**: the theme's panel color is closer to its page
+  color (OKLab distance under 0.022) than serika dark's (0.024, the closest
+  checked by eye and fine), so boxes like the lobby's
+  time-control tiles may be hard to see. That's the theme's own colors.
 - **Accent**: contrast of the theme's main color against its page. Links are
   adjusted when it's below 3.
 - **Gain/loss similar**: the rating-gain and rating-loss colors could be
@@ -44,7 +49,8 @@ Informational only: every theme is offered either way.
 
 Totals: ${rows.length} themes, ${count('| light |')} light, ${count('| dark |')} dark;
 ${count('low text contrast')} with low text contrast; ${count('links adjusted')} with
-links adjusted; ${count('panels adjusted')} with panels adjusted; ${count('gain/loss similar')} with similar gain/loss colors;
+links adjusted; ${count('panels adjusted')} with panels adjusted;
+${count('panels close to page')} with panels close to the page; ${count('gain/loss similar')} with similar gain/loss colors;
 ${count('has Monkeytype CSS')} with Monkeytype CSS.
 
 | Theme | Base | Text | Accent | Notes |

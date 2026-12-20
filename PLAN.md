@@ -64,7 +64,9 @@ license that allows modification.
   losses; the user can turn on green). The mapping only fixes text that would
   otherwise be unreadable because of how colors were mapped, not because of the
   theme: links and dim text get a contrast minimum, capped at the theme's own
-  text color.
+  text color; panels move toward the page color only when the theme's text is
+  readable on its page (4.5:1) but not on its panels, and never so far that
+  panels blend into the page.
 - **Build-time contrast report:** `text` vs `bg`, light vs dark squares, and
   pieces vs squares, so mapping regressions show up. It informs tuning; it
   doesn't hide themes.

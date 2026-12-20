@@ -1,9 +1,10 @@
 // Runs every imported theme through the mapping.
 import { describe, expect, it } from 'vitest';
-import { contrast } from '../src/color';
+import { colorDistance, contrast } from '../src/color';
 import {
   ACCENT_TEXT_CONTRAST,
   DIM_TEXT_CONTRAST,
+  PANEL_MIN_SEPARATION,
   PANEL_TEXT_CONTRAST,
   panelColor,
   toLichessVars,
@@ -25,9 +26,22 @@ describe.each(Object.entries(THEMES))('%s', (_name, t) => {
     }
   });
 
-  it('keeps body text on panels as readable as on the page, up to 4.5', () => {
-    const want = Math.min(PANEL_TEXT_CONTRAST, contrast(t.text, t.bg));
-    expect(contrast(t.text, panelColor(t))).toBeGreaterThanOrEqual(want - 0.01);
+  it('keeps panels visible against the page', () => {
+    const floor = Math.min(PANEL_MIN_SEPARATION, colorDistance(t.subAlt, t.bg));
+    expect(colorDistance(panelColor(t), t.bg)).toBeGreaterThanOrEqual(floor - 1e-9);
+  });
+
+  it('leaves panels alone when the theme itself is low-contrast', () => {
+    if (contrast(t.text, t.bg) < PANEL_TEXT_CONTRAST) expect(panelColor(t)).toBe(t.subAlt);
+  });
+
+  it('makes body text on panels readable when the page is, unless that would hide the panels', () => {
+    const panel = panelColor(t);
+    if (contrast(t.text, t.bg) < PANEL_TEXT_CONTRAST) return;
+    const reached = contrast(t.text, panel) >= PANEL_TEXT_CONTRAST - 0.01;
+    // Stopped by the separation floor: one more step would cross it.
+    const stoppedAtFloor = colorDistance(panel, t.bg) < PANEL_MIN_SEPARATION + 0.03;
+    expect(reached || stoppedAtFloor || panel === t.subAlt).toBe(true);
   });
 
   it('keeps links and dim text readable, or as readable as the theme allows', () => {

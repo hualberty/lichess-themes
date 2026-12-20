@@ -1,4 +1,4 @@
-import { contrast, ensureContrast, hue, luminance, mixHex } from './color';
+import { colorDistance, contrast, ensureContrast, hue, luminance, mixHex } from './color';
 import type { MonkeytypeTheme } from './theme';
 
 export interface MappingOptions {
@@ -33,18 +33,39 @@ export const ACCENT_TEXT_CONTRAST = 3;
 export const DIM_TEXT_CONTRAST = 4.5;
 export const DIMMER_TEXT_CONTRAST = 3;
 
-/** Contrast wanted for body text on panels, as long as the theme's own page reaches it. */
+/**
+ * Contrast wanted for body text on panels. Only applies to themes whose own
+ * page reaches it: if a theme's text is low-contrast everywhere, that's its
+ * design, and its panels are left as they are.
+ */
 export const PANEL_TEXT_CONTRAST = 4.5;
 
 /**
- * The panel color: the theme's `subAlt`, unless body text on it would be
- * harder to read than on the page (Monkeytype rarely puts text on subAlt; e.g.
- * tron_orange's is light grey under white text). Then it moves toward the
- * page background just far enough.
+ * How far (OKLab distance) panels must stay from the page color so boxes like
+ * the lobby's time-control tiles stay visible. Serika dark's panels sit at
+ * about 0.024 and are visible; themes that start closer keep their own value.
+ */
+export const PANEL_MIN_SEPARATION = 0.03;
+
+/**
+ * The panel color: the theme's `subAlt`, unless text is readable on the page
+ * (PANEL_TEXT_CONTRAST) but not on subAlt. Monkeytype rarely puts text on
+ * subAlt; e.g. tron_orange's is light grey under white text. Then the panel
+ * moves toward the page color until text is readable, but stops short of
+ * PANEL_MIN_SEPARATION, so panels never blend into the page.
  */
 export function panelColor(t: MonkeytypeTheme): string {
-  const target = Math.min(PANEL_TEXT_CONTRAST, contrast(t.text, t.bg));
-  return ensureContrast(t.subAlt, [t.text], t.bg, target);
+  const target = PANEL_TEXT_CONTRAST;
+  if (contrast(t.text, t.bg) < target) return t.subAlt;
+  const floor = Math.min(PANEL_MIN_SEPARATION, colorDistance(t.subAlt, t.bg));
+  let panel = t.subAlt;
+  for (let step = 0; step <= 20; step++) {
+    const c = mixHex(t.subAlt, t.bg, step / 20);
+    if (colorDistance(c, t.bg) < floor) break;
+    panel = c;
+    if (contrast(t.text, c) >= target) break;
+  }
+  return panel;
 }
 
 /** Mix `a` with `pct`% of `b`, resolved by the browser. */
