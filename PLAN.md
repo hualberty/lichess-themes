@@ -30,7 +30,7 @@ so overriding the base variables recolors most of the site.
 | `--c-font-dim`, `--c-border` | `sub` |
 | `--c-primary`, `--c-link`, `--c-brag` | `main` |
 | `--c-bad`, `--c-error` | `error` |
-| `--c-good`, `--c-secondary` | open question: keep green, or use `main`/`caret` |
+| `--c-good`, `--c-secondary` | `main` by default; the popup's "Green for rating gains" toggle keeps Lichess's green |
 
 **Board (optional):** light squares = `text` mixed with `bg`, dark squares = `sub`
 or `subAlt`. Generated as an inline SVG, so no image files are needed.
@@ -58,9 +58,16 @@ license that allows modification.
 
 ## Quality control
 
-- **Build-time contrast check:** `text` vs `bg` (WCAG ≥ 4.5),
-  light vs dark squares, and pieces vs squares. Themes that fail are hidden
-  by default or marked, not silently shipped.
+- **Theme choice is the user's.** Every theme is offered, including
+  low-contrast ones (e.g. botanical), and nothing switches automatically based
+  on a theme's colors (e.g. gains stay the theme color even when they look like
+  losses; the user can turn on green). The mapping only fixes text that would
+  otherwise be unreadable because of how colors were mapped, not because of the
+  theme: links and dim text get a contrast minimum, capped at the theme's own
+  text color.
+- **Build-time contrast report:** `text` vs `bg`, light vs dark squares, and
+  pieces vs squares, so mapping regressions show up. It informs tuning; it
+  doesn't hide themes.
 - **Screenshot check:** Playwright loads a few Lichess pages (home, game,
   analysis) with a handful of themes and saves screenshots for review.
 
@@ -69,7 +76,7 @@ license that allows modification.
 1. **Scaffold:** WXT project, content script injects a hard-coded theme.
 2. **Site colors:** hand-tune the mapping on 5 varied themes
    (e.g. serika_dark, a light theme, a high-saturation theme).
-3. **Generator:** convert all themes and run the contrast check.
+3. **Generator:** convert all themes and run the contrast report.
 4. **Matching board.**
 5. **Matching pieces.**
 6. **Popup polish**, then publish to the Chrome Web Store and Firefox Add-ons.
