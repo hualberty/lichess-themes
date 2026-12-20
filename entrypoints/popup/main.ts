@@ -9,6 +9,8 @@ const greenGains = $<HTMLInputElement>('green-gains');
 
 const matchBoard = $<HTMLInputElement>('match-board');
 const boardStyle = $<HTMLSelectElement>('board-style');
+const matchPieces = $<HTMLInputElement>('match-pieces');
+const pieceStyle = $<HTMLSelectElement>('piece-style');
 const cssNote = $<HTMLParagraphElement>('css-note');
 
 // Group themes into Dark and Light, each sorted by name.
@@ -24,13 +26,18 @@ const showCssNote = () => {
   cssNote.hidden = !THEMES[theme.value]?.hasCss;
 };
 
-const [on, id, good, match, style] = await Promise.all([
+const [on, id, good, match, style, pieces, pStyle] = await Promise.all([
   settings.enabled.getValue(),
   settings.themeId.getValue(),
   settings.good.getValue(),
   settings.matchBoard.getValue(),
   settings.boardStyle.getValue(),
+  settings.matchPieces.getValue(),
+  settings.pieceStyle.getValue(),
 ]);
+matchPieces.checked = pieces;
+pieceStyle.value = pStyle;
+pieceStyle.disabled = !pieces;
 matchBoard.checked = match;
 boardStyle.value = style;
 boardStyle.disabled = !match;
@@ -53,4 +60,11 @@ matchBoard.addEventListener('change', () => {
 });
 boardStyle.addEventListener('change', () =>
   settings.boardStyle.setValue(boardStyle.value as 'neutral' | 'accent'),
+);
+matchPieces.addEventListener('change', () => {
+  pieceStyle.disabled = !matchPieces.checked;
+  settings.matchPieces.setValue(matchPieces.checked);
+});
+pieceStyle.addEventListener('change', () =>
+  settings.pieceStyle.setValue(pieceStyle.value as 'theme' | 'accent'),
 );
