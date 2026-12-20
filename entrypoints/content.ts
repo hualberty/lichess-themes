@@ -36,14 +36,14 @@ export default defineContentScript({
       attributeFilter: ['class'],
     });
 
-    const apply = (next: Applied | null) => {
+    const apply = (next: Applied | null, save = true) => {
       current = next;
       let style = document.getElementById(STYLE_ID);
       if (!next) {
         style?.remove();
         if (originalClass !== null) html.className = originalClass;
         originalClass = null;
-        localStorage.removeItem(CACHE_KEY);
+        if (save) localStorage.removeItem(CACHE_KEY);
         return;
       }
       if (!style) {
@@ -54,7 +54,7 @@ export default defineContentScript({
       }
       style.textContent = next.css;
       enforceMode();
-      localStorage.setItem(CACHE_KEY, JSON.stringify(next));
+      if (save) localStorage.setItem(CACHE_KEY, JSON.stringify(next));
     };
 
     // Extension storage is async, so apply the cached theme synchronously
@@ -66,6 +66,9 @@ export default defineContentScript({
       // Ignore a corrupt cache; the real settings load below.
     }
 
+    // A theme the popup is previewing (the user is hovering it). Never saved.
+    let previewId: string | null = null;
+
     const load = async () => {
       const [on, id, good, matchBoard, style] = await Promise.all([
         settings.enabled.getValue(),
@@ -74,12 +77,27 @@ export default defineContentScript({
         settings.matchBoard.getValue(),
         settings.boardStyle.getValue(),
       ]);
-      const theme = THEMES[id] ?? THEMES[settings.themeId.fallback];
+      const preview = previewId ? THEMES[previewId] : undefined;
+      const theme = preview ?? THEMES[id] ?? THEMES[settings.themeId.fallback];
       if (!on || !theme) return apply(null);
       let css = toCss(toLichessVars(theme, { good }));
       if (matchBoard) css += boardCss(theme, style);
-      apply({ css, mode: isLight(theme) ? 'light' : 'dark' });
+      apply({ css, mode: isLight(theme) ? 'light' : 'dark' }, !preview);
     };
+
+    // The popup opens a 'preview' port to this tab. When the popup closes, the
+    // port disconnects, so the saved theme always comes back.
+    browser.runtime.onConnect.addListener((port) => {
+      if (port.name !== 'preview') return;
+      port.onMessage.addListener((msg: { id: string | null }) => {
+        previewId = msg.id;
+        void load();
+      });
+      port.onDisconnect.addListener(() => {
+        previewId = null;
+        void load();
+      });
+    });
     await load();
     settings.enabled.watch(load);
     settings.themeId.watch(load);

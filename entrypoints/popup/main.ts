@@ -68,7 +68,36 @@ function select(id: string) {
   cssNote.hidden = !THEMES[id]?.hasCss;
   paintPopup(THEMES[id]!);
   void settings.themeId.setValue(id);
+  previewing = id; // the page will show it anyway once the setting saves
 }
+
+// Hover preview: show a theme on the current Lichess tab without saving it.
+// The tab is looked up on first use, so it's the one you're looking at.
+let port: Browser.runtime.Port | null | undefined;
+let previewing: string | null = null;
+async function preview(id: string | null) {
+  if (id === previewing) return;
+  previewing = id;
+  if (port === undefined) {
+    port = null;
+    const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id !== undefined) {
+      try {
+        port = browser.tabs.connect(tab.id, { name: 'preview' });
+        // Not a Lichess tab: nothing is listening, so the port just closes.
+        port.onDisconnect.addListener(() => (port = null));
+      } catch {
+        port = null;
+      }
+    }
+  }
+  port?.postMessage({ id: previewing });
+}
+list.addEventListener('mouseover', (e) => {
+  const row = (e.target as HTMLElement).closest<HTMLElement>('.theme');
+  if (row) void preview(row.dataset.theme!);
+});
+list.addEventListener('mouseleave', () => void preview(null));
 
 const visibleRows = () => [...rows.values()].filter((r) => !r.hidden);
 

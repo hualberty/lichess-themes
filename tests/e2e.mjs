@@ -113,6 +113,26 @@ await popup.fill('#search', '');
 await popup.click('[data-theme="serika"]');
 await page.waitForFunction(() => document.documentElement.className === 'light');
 
+console.log('-- hover preview');
+const bodyBg = (want) =>
+  page.waitForFunction((w) => getComputedStyle(document.body).backgroundColor === w, want, { timeout: 5000 });
+const cacheBefore = await page.evaluate(() => localStorage.getItem('lichess-themes:last'));
+const hoverPopup = await ctx.newPage();
+await hoverPopup.goto(`chrome-extension://${extId}/popup.html`);
+await page.bringToFront(); // the popup previews the tab you're looking at
+await hoverPopup.hover('[data-theme="dracula"]');
+await bodyBg('rgb(40, 42, 54)');
+check('hovering dracula previews it', (await read(page)).cls, 'dark');
+check('preview is not saved', (await page.evaluate(() => localStorage.getItem('lichess-themes:last'))) === cacheBefore, true);
+await hoverPopup.mouse.move(5, 5); // off the list
+await bodyBg('rgb(225, 225, 227)');
+check('leaving the list restores the saved theme', (await read(page)).cls, 'light');
+await hoverPopup.hover('[data-theme="dracula"]');
+await bodyBg('rgb(40, 42, 54)');
+await hoverPopup.close();
+await bodyBg('rgb(225, 225, 227)');
+check('closing the popup restores the saved theme', (await read(page)).cls, 'light');
+
 console.log('-- turn off Match board in the popup');
 await popup.uncheck('#match-board');
 await page.waitForFunction(
