@@ -94,13 +94,24 @@ check("horsey's last-move image removed", got.lastMoveImage, 'none');
 console.log('-- switch to serika (light) in the popup');
 const popup = await ctx.newPage();
 await popup.goto(`chrome-extension://${extId}/popup.html`);
-await popup.selectOption('#theme', 'serika');
+await popup.click('[data-theme="serika"]');
 await page.waitForFunction(() => document.documentElement.className === 'light');
 got = await read(page);
 check('html class', got.cls, 'light');
 check('bg', got.bg, 'rgb(225, 225, 227)');
 check('link darkened for contrast', got.link !== 'rgb(226, 183, 20)', true);
 if (shots) await page.screenshot({ path: join(shots, 'e2e-serika.png') });
+
+console.log('-- search in the popup');
+await popup.fill('#search', 'nord');
+const shown = await popup.$$eval('.theme', (rs) => rs.filter((r) => !r.hidden).map((r) => r.dataset.theme));
+check('search shows only matches', shown.join(','), 'nord,nord_light');
+await popup.press('#search', 'Enter');
+await page.waitForFunction(() => document.documentElement.className === 'dark');
+check('Enter picks the first match', await popup.$eval('[aria-selected="true"]', (r) => r.dataset.theme), 'nord');
+await popup.fill('#search', '');
+await popup.click('[data-theme="serika"]');
+await page.waitForFunction(() => document.documentElement.className === 'light');
 
 console.log('-- turn off Match board in the popup');
 await popup.uncheck('#match-board');

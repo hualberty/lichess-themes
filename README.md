@@ -3,8 +3,9 @@
 A browser extension that brings [Monkeytype](https://monkeytype.com) themes to
 [Lichess](https://lichess.org). See [PLAN.md](PLAN.md) for the design and roadmap.
 
-**Status:** milestone 5. All 187 Monkeytype themes, picked from a popup, with an
-optional matching board (neutral or accent style). Pieces stay whatever set you
+**Status:** milestone 6 (popup polish done; store publishing next). All 187
+Monkeytype themes, picked from a searchable popup that previews each theme's
+colors, with an optional matching board (neutral or accent style). Pieces stay whatever set you
 picked on Lichess.
 
 ## Try it

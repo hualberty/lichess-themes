@@ -6,33 +6,44 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <h1>Lichess Themes</h1>
-    <label class="row">
-      <input type="checkbox" id="enabled" />
-      Enabled
-    </label>
-    <label class="field">
-      Theme
-      <select id="theme"></select>
-    </label>
+    <header>
+      <h1>Lichess Themes</h1>
+      <label class="row">
+        <input type="checkbox" id="enabled" />
+        Enabled
+      </label>
+    </header>
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Search themes"
+      aria-label="Search themes"
+      aria-controls="themes"
+      autocomplete="off"
+    />
+    <div id="themes" role="listbox" aria-label="Themes"></div>
     <p id="css-note" class="note" hidden>
       On Monkeytype this theme also has images or effects. Only its colors are used here.
     </p>
-    <label class="row">
-      <input type="checkbox" id="match-board" />
-      Match board
-    </label>
-    <label class="field indent">
-      Board style
-      <select id="board-style">
-        <option value="neutral">Neutral</option>
-        <option value="accent">Accent</option>
-      </select>
-    </label>
-    <label class="row">
-      <input type="checkbox" id="green-gains" />
-      Green for rating gains
-    </label>
+
+    <section class="options">
+      <label class="row">
+        <input type="checkbox" id="match-board" />
+        Match board
+      </label>
+      <label class="field indent">
+        Board style
+        <select id="board-style">
+          <option value="neutral">Neutral</option>
+          <option value="accent">Accent</option>
+        </select>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="green-gains" />
+        Green for rating gains
+      </label>
+    </section>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
