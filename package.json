@@ -14,7 +14,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "postinstall": "wxt prepare",
-    "test:e2e": "wxt build && node tests/e2e.mjs"
+    "test:e2e": "wxt build && node tests/e2e.mjs",
+    "import-themes": "node scripts/import-themes.mjs",
+    "report": "REPORT=1 vitest run tests/report.test.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

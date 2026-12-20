@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contrast, ensureContrast, hue } from '../src/color';
+import { contrast, ensureContrast, hue, looksAlike } from '../src/color';
 import {
   ACCENT_TEXT_CONTRAST,
   DIM_TEXT_CONTRAST,
@@ -98,6 +98,23 @@ describe('ensureContrast', () => {
     const c = ensureContrast('#e2b714', ['#e1e1e3'], '#323437', 3);
     expect(contrast(c, '#e1e1e3')).toBeGreaterThanOrEqual(3);
     expect(c).not.toBe('#323437');
+  });
+});
+
+describe('looksAlike', () => {
+  // Checked by eye on real Lichess screenshots.
+  it('flags pink vs red (8008) and gold vs orange-brown (sewing tin)', () => {
+    expect(looksAlike('#f44c7f', '#dd5859')).toBe(true);
+    expect(looksAlike('#f2ce83', '#c6915e')).toBe(true);
+  });
+  it('passes yellow vs red (serika dark), dark gold vs red (serika), blue vs red (nord)', () => {
+    expect(looksAlike('#e2b714', '#cb5c65')).toBe(false);
+    expect(looksAlike('#816f27', '#da3333')).toBe(false);
+    expect(looksAlike('#88c0d0', '#bf616a')).toBe(false);
+  });
+  it('passes white vs red, flags identical colors', () => {
+    expect(looksAlike('#ffffff', '#da3333')).toBe(false);
+    expect(looksAlike('#eaf1f3', '#eaf1f3')).toBe(true);
   });
 });
 

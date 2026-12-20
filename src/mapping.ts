@@ -1,4 +1,4 @@
-import { ensureContrast, hue, luminance, mixHex } from './color';
+import { contrast, ensureContrast, hue, luminance, mixHex } from './color';
 import type { MonkeytypeTheme } from './theme';
 
 export interface MappingOptions {
@@ -33,6 +33,20 @@ export const ACCENT_TEXT_CONTRAST = 3;
 export const DIM_TEXT_CONTRAST = 4.5;
 export const DIMMER_TEXT_CONTRAST = 3;
 
+/** Contrast wanted for body text on panels, as long as the theme's own page reaches it. */
+export const PANEL_TEXT_CONTRAST = 4.5;
+
+/**
+ * The panel color: the theme's `subAlt`, unless body text on it would be
+ * harder to read than on the page (Monkeytype rarely puts text on subAlt; e.g.
+ * tron_orange's is light grey under white text). Then it moves toward the
+ * page background just far enough.
+ */
+export function panelColor(t: MonkeytypeTheme): string {
+  const target = Math.min(PANEL_TEXT_CONTRAST, contrast(t.text, t.bg));
+  return ensureContrast(t.subAlt, [t.text], t.bg, target);
+}
+
 /** Mix `a` with `pct`% of `b`, resolved by the browser. */
 const mix = (a: string, b: string, pct: number) =>
   `color-mix(in oklab, ${a}, ${b} ${pct}%)`;
@@ -56,7 +70,7 @@ export function toLichessVars(
   t: MonkeytypeTheme,
   opts: MappingOptions = DEFAULT_OPTIONS,
 ): Record<string, string> {
-  const panel = t.subAlt;
+  const panel = panelColor(t);
   const accentText = (c: string) =>
     ensureContrast(c, [t.bg, panel], t.text, ACCENT_TEXT_CONTRAST);
   const readable = (c: string, min: number) => ensureContrast(c, [t.bg, panel], t.text, min);

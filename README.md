@@ -3,9 +3,8 @@
 A browser extension that brings [Monkeytype](https://monkeytype.com) themes to
 [Lichess](https://lichess.org). See [PLAN.md](PLAN.md) for the design and roadmap.
 
-**Status:** milestone 2. A popup switches between 6 test themes (serika dark,
-serika, nord, sewing tin, 8008, botanical). Site colors only; no board or piece
-matching yet.
+**Status:** milestone 3. All 187 Monkeytype themes, picked from a popup. Site
+colors only; no board or piece matching yet.
 
 ## Try it
 
@@ -23,8 +22,9 @@ For live reloading while editing, run `npm run dev`. For Firefox, use
 ## Tests
 
 ```bash
-npm test          # unit tests for the color mapping
+npm test          # unit tests, plus every theme through the color mapping
 npm run test:e2e  # builds, loads the extension in Chromium, checks colors change
+npm run report    # rewrites docs/theme-report.md
 ```
 
 The browser test serves a stand-in page at the lichess.org address (by
@@ -34,13 +34,17 @@ the theme is injected and wins, not how real Lichess pages look.
 
 ## How it works
 
-- `scripts/import-themes.mjs`: imports themes from Monkeytype's source into
-  `src/themes.generated.ts`. Run it with a path to Monkeytype's
-  `frontend/src/ts/constants/themes.ts` and the theme names to import (or none
-  for all).
+- `scripts/import-themes.mjs` (`npm run import-themes`): imports themes from
+  Monkeytype's source, at a pinned commit, into `src/themes.generated.ts`.
+  To pick up new Monkeytype themes, update the commit in the script and rerun.
+- `docs/theme-report.md`: how each theme maps (light or dark base, contrast,
+  what was adjusted). Every theme is offered regardless; the report is for
+  spotting mapping problems.
 - `src/mapping.ts`: maps a theme's 10 colors onto Lichess's CSS variables.
-  Accent colors used as text are darkened or lightened if they'd be hard to
-  read, and light themes build on Lichess's light mode.
+  Light themes build on Lichess's light mode. Where the mapping would put text
+  on a color Monkeytype doesn't (links in the accent color, text on `subAlt`
+  panels), it adjusts that color just enough to stay readable, never past the
+  theme's own text contrast.
 - `entrypoints/content.ts`: injects the result into lichess.org before the page
   paints. It caches the last theme in the page's localStorage so it can apply
   it immediately, before the extension's settings finish loading.
