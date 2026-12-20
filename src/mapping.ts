@@ -1,3 +1,4 @@
+import { ensureContrast, hue, luminance } from './color';
 import type { MonkeytypeTheme } from './theme';
 
 export interface MappingOptions {
@@ -13,36 +14,42 @@ export const DEFAULT_OPTIONS: MappingOptions = { good: 'theme' };
 /** Lichess's own green (ui/lib/css/theme/_theme.default.scss). */
 const LICHESS_GOOD = 'hsl(88 62% 37%)';
 
+/**
+ * Minimum contrast for accent-colored text (links, rating gains, streamer
+ * names) against the page and panels. 3:1 is WCAG's bar for large text: a
+ * compromise that keeps links readable without washing out the theme. Only
+ * themes whose accent falls short (e.g. yellow on light grey) are adjusted.
+ */
+export const ACCENT_TEXT_CONTRAST = 3;
+
 /** Mix `a` with `pct`% of `b`, resolved by the browser. */
 const mix = (a: string, b: string, pct: number) =>
   `color-mix(in oklab, ${a}, ${b} ${pct}%)`;
 
-/** Hue in degrees of a #rrggbb color. */
-export function hue(hex: string): number {
-  const n = parseInt(hex.slice(1, 7), 16);
-  const r = (n >> 16) / 255;
-  const g = ((n >> 8) & 255) / 255;
-  const b = (n & 255) / 255;
-  const max = Math.max(r, g, b);
-  const d = max - Math.min(r, g, b);
-  if (d === 0) return 0;
-  const h =
-    max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return Math.round((h * 60 + 360) % 360);
+/**
+ * Whether to build on Lichess's light mode. Decided by which way text goes
+ * against the background, not by brightness alone: a mid-tone background with
+ * light text (e.g. botanical) reads as a dark theme.
+ */
+export function isLight(t: MonkeytypeTheme): boolean {
+  return luminance(t.bg) > luminance(t.text);
 }
 
 /**
- * Lichess CSS variables (ui/lib/css/theme/_theme.default.scss in lichess-org/lila)
- * set from a Monkeytype theme. Variables that Lichess derives from these with
- * color-mix() follow automatically; ones built from fixed lightness values are
- * set here explicitly.
+ * Lichess CSS variables (ui/lib/css/theme/_theme.default.scss and
+ * _theme.light.scss in lichess-org/lila) set from a Monkeytype theme. Variables
+ * that Lichess derives from these with color-mix() follow automatically; ones
+ * built from fixed lightness values are set here explicitly.
  */
 export function toLichessVars(
   t: MonkeytypeTheme,
   opts: MappingOptions = DEFAULT_OPTIONS,
 ): Record<string, string> {
   const panel = t.subAlt;
-  const good = opts.good === 'theme' ? t.main : LICHESS_GOOD;
+  const accentText = (c: string) =>
+    ensureContrast(c, [t.bg, panel], t.text, ACCENT_TEXT_CONTRAST);
+  const main = accentText(t.main);
+  const good = opts.good === 'theme' ? main : LICHESS_GOOD;
   return {
     '---site-hue': `${hue(t.bg)}deg`,
 
@@ -82,13 +89,17 @@ export function toLichessVars(
     '--c-border-page': mix(panel, t.sub, 30),
     '--c-border-light': t.sub,
 
-    // Accents. Text on accent-colored buttons uses the page background,
-    // as Monkeytype does.
+    // Accents. --c-primary also fills buttons, so it keeps the theme's exact
+    // color; links and other accent text get the readable version. Text on
+    // accent-colored buttons uses the page background, as Monkeytype does.
     '--c-primary': t.main,
-    '--c-brag': t.main,
+    '--c-link': main,
+    '--c-link-dim': main,
+    '--c-link-clear': main,
+    '--c-brag': main,
     '--c-accent': t.caret,
     '--c-over': t.bg,
-    '--c-bad': t.error,
+    '--c-bad': accentText(t.error),
 
     // "Good" colors. --c-good-move marks good moves in analysis; it normally
     // follows --c-good, but it stays green so it can't be confused with the

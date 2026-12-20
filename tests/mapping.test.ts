@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { hue, ROOT_SELECTOR, toCss, toLichessVars } from '../src/mapping';
-import { serikaDark } from '../src/theme';
+import { contrast, ensureContrast, hue } from '../src/color';
+import { ACCENT_TEXT_CONTRAST, isLight, ROOT_SELECTOR, toCss, toLichessVars } from '../src/mapping';
+import { THEMES } from '../src/themes.generated';
+
+const serikaDark = THEMES.serika_dark!;
 
 describe('hue', () => {
   it('handles primaries and greys', () => {
@@ -20,7 +23,22 @@ describe('toLichessVars', () => {
     expect(vars['--c-bg']).toBe(serikaDark.subAlt);
     expect(vars['--c-font']).toBe(serikaDark.text);
     expect(vars['--c-primary']).toBe(serikaDark.main);
-    expect(vars['--c-bad']).toBe(serikaDark.error);
+  });
+
+  it('keeps accent text readable against the page and panels', () => {
+    for (const k of ['--c-link', '--c-bad', '--c-good']) {
+      for (const bg of [serikaDark.bg, serikaDark.subAlt]) {
+        expect(contrast(vars[k]!, bg)).toBeGreaterThanOrEqual(ACCENT_TEXT_CONTRAST);
+      }
+    }
+  });
+
+  it('darkens yellow links on a light theme but keeps the button color', () => {
+    const serika = THEMES.serika!;
+    const v = toLichessVars(serika);
+    expect(v['--c-primary']).toBe(serika.main);
+    expect(v['--c-link']).not.toBe(serika.main);
+    expect(contrast(v['--c-link']!, serika.bg)).toBeGreaterThanOrEqual(ACCENT_TEXT_CONTRAST);
   });
 
   it("uses the theme's main color for Lichess's green by default", () => {
@@ -40,6 +58,26 @@ describe('toLichessVars', () => {
 
   it('only sets custom properties', () => {
     for (const k of Object.keys(vars)) expect(k).toMatch(/^--/);
+  });
+});
+
+describe('isLight', () => {
+  it('follows which way text goes against the background', () => {
+    expect(isLight(THEMES.serika!)).toBe(true);
+    expect(isLight(THEMES.serika_dark!)).toBe(false);
+    // Mid-tone background with light text reads as dark.
+    expect(isLight(THEMES.botanical!)).toBe(false);
+  });
+});
+
+describe('ensureContrast', () => {
+  it('leaves colors that already pass alone', () => {
+    expect(ensureContrast('#ffffff', ['#000000'], '#ffffff', 3)).toBe('#ffffff');
+  });
+  it('moves a failing color toward the target just enough', () => {
+    const c = ensureContrast('#e2b714', ['#e1e1e3'], '#323437', 3);
+    expect(contrast(c, '#e1e1e3')).toBeGreaterThanOrEqual(3);
+    expect(c).not.toBe('#323437');
   });
 });
 

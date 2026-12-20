@@ -10,18 +10,6 @@ export interface MonkeytypeTheme {
   errorExtra: string;
   colorfulError: string;
   colorfulErrorExtra: string;
+  /** Monkeytype adds custom CSS (images, gradients) that we don't reproduce. */
+  hasCss?: boolean;
 }
-
-// Colors from Monkeytype (GPL-3.0), https://github.com/monkeytypegame/monkeytype
-export const serikaDark: MonkeytypeTheme = {
-  bg: '#323437',
-  caret: '#e2b714',
-  main: '#e2b714',
-  sub: '#646669',
-  subAlt: '#2c2e31',
-  text: '#d1d0c5',
-  error: '#ca4754',
-  errorExtra: '#7e2a33',
-  colorfulError: '#ca4754',
-  colorfulErrorExtra: '#7e2a33',
-};
