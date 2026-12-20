@@ -96,7 +96,7 @@ async function preview(id: string | null) {
 }
 // Wait until the mouse rests on a row, so sweeping across the list doesn't
 // flash every theme it passes. Leaving the list restores the saved theme at once.
-const PREVIEW_DELAY_MS = 400;
+const PREVIEW_DELAY_MS = 500;
 let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 list.addEventListener('mouseover', (e) => {
   const row = (e.target as HTMLElement).closest<HTMLElement>('.theme');
