@@ -3,10 +3,10 @@
 A browser extension that brings [Monkeytype](https://monkeytype.com) themes to
 [Lichess](https://lichess.org). See [PLAN.md](PLAN.md) for the design and roadmap.
 
-**Status:** milestone 6 (popup polish done; store publishing next). All 187
+**Status:** 1.0.0, ready for the stores (see `docs/store-listing.md`). All 187
 Monkeytype themes, picked from a searchable popup that previews each theme's
-colors, with an optional matching board (neutral or accent style). Pieces stay whatever set you
-picked on Lichess.
+colors (hover a theme to preview it on the page), with an optional matching
+board (neutral or accent style). Pieces stay whatever set you picked on Lichess.
 
 ## Try it
 
@@ -20,6 +20,18 @@ Then in Chrome: open `chrome://extensions`, turn on **Developer mode**, click
 
 For live reloading while editing, run `npm run dev`. For Firefox, use
 `npm run dev:firefox` or `npm run build:firefox`.
+
+## Packaging for the stores
+
+```bash
+npm run zip            # .output/lichess-themes-<version>-chrome.zip
+npx wxt zip -b firefox # the Firefox zip, plus a -sources.zip for AMO review
+```
+
+Bump `version` in package.json first. Icons come from `assets/icon.svg`
+(`node scripts/render-icons.mjs`); the promo tile from
+`node scripts/render-promo.mjs`. Listing text and privacy answers are in
+`docs/store-listing.md`; the privacy policy is `PRIVACY.md`.
 
 ## Tests
 

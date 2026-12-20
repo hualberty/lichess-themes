@@ -82,7 +82,7 @@ player had chosen with one set. Players keep their own Lichess pieces.
 3. **Generator:** convert all themes and run the contrast report.
 4. **Matching board.**
 5. ~~**Matching pieces.**~~ Built, then dropped (see above).
-6. **Popup polish** (done: search, color previews, popup drawn in the chosen theme), then publish to the Chrome Web Store and Firefox Add-ons.
+6. **Popup polish** (done: search, color previews, popup drawn in the chosen theme), then publish to the Chrome Web Store and Firefox Add-ons (packages, icons, listing text and privacy policy ready; upload is the owner's step). Theme effects (Monkeytype's images and animations) are a possible later update.
 
 ## Risks and open questions
 
