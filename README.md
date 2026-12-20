@@ -3,8 +3,8 @@
 A browser extension that brings [Monkeytype](https://monkeytype.com) themes to
 [Lichess](https://lichess.org). See [PLAN.md](PLAN.md) for the design and roadmap.
 
-**Status:** milestone 3. All 187 Monkeytype themes, picked from a popup. Site
-colors only; no board or piece matching yet.
+**Status:** milestone 4. All 187 Monkeytype themes, picked from a popup, with an
+optional matching board (neutral or accent style). No piece matching yet.
 
 ## Try it
 
@@ -45,6 +45,8 @@ the theme is injected and wins, not how real Lichess pages look.
   on a color Monkeytype doesn't (links in the accent color, text on `subAlt`
   panels), it adjusts that color just enough to stay readable, never past the
   theme's own text contrast.
+- `src/board.ts`: the matching 2D board: square colors drawn as an inline SVG,
+  plus highlight and coordinate colors. 3D boards are left alone.
 - `entrypoints/content.ts`: injects the result into lichess.org before the page
   paints. It caches the last theme in the page's localStorage so it can apply
   it immediately, before the extension's settings finish loading.

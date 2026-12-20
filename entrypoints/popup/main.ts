@@ -7,6 +7,8 @@ const enabled = $<HTMLInputElement>('enabled');
 const theme = $<HTMLSelectElement>('theme');
 const greenGains = $<HTMLInputElement>('green-gains');
 
+const matchBoard = $<HTMLInputElement>('match-board');
+const boardStyle = $<HTMLSelectElement>('board-style');
 const cssNote = $<HTMLParagraphElement>('css-note');
 
 // Group themes into Dark and Light, each sorted by name.
@@ -22,11 +24,16 @@ const showCssNote = () => {
   cssNote.hidden = !THEMES[theme.value]?.hasCss;
 };
 
-const [on, id, good] = await Promise.all([
+const [on, id, good, match, style] = await Promise.all([
   settings.enabled.getValue(),
   settings.themeId.getValue(),
   settings.good.getValue(),
+  settings.matchBoard.getValue(),
+  settings.boardStyle.getValue(),
 ]);
+matchBoard.checked = match;
+boardStyle.value = style;
+boardStyle.disabled = !match;
 enabled.checked = on;
 theme.value = id;
 showCssNote();
@@ -39,4 +46,11 @@ theme.addEventListener('change', () => {
 });
 greenGains.addEventListener('change', () =>
   settings.good.setValue(greenGains.checked ? 'lichess' : 'theme'),
+);
+matchBoard.addEventListener('change', () => {
+  boardStyle.disabled = !matchBoard.checked;
+  settings.matchBoard.setValue(matchBoard.checked);
+});
+boardStyle.addEventListener('change', () =>
+  settings.boardStyle.setValue(boardStyle.value as 'neutral' | 'accent'),
 );

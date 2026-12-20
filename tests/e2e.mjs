@@ -28,8 +28,18 @@ const pageHtml = `<!DOCTYPE html>
   body { background: var(--c-bg-page); color: var(--c-font); font: 20px sans-serif; padding: 2em; }
   a { color: var(--c-link, var(--c-primary)); } .dim { color: var(--c-primary-dim); }
   .ref { color: color-mix(in oklab, black 15%, #e2b714); }
+  /* Board rules copied from ui/lib/css/theme/board/ in lichess-org/lila. */
+  cg-board { position: relative; display: block; width: 160px; height: 160px; }
+  cg-board::before { content: ''; position: absolute; inset: 0; background-size: cover; }
+  body[data-board='horsey'] .is2d cg-board::before { background-image: url(horsey.png); }
+  square { position: absolute; width: 12.5%; height: 12.5%; }
+  square.last-move { background-color: rgb(155 199 0 / 0.41); }
+  body[data-board='horsey'] .is2d square.last-move:not(.move-dest) { background: url(horsey.last-move.png); }
+  .hl-ref { background-color: color-mix(in srgb, #e2b714 45%, transparent); }
 </style></head>
-<body><h1>Lichess stand-in</h1><p>Body text. <a href="#">A link</a>.
+<body data-board="horsey"><h1>Lichess stand-in</h1>
+<div class="is2d"><cg-container><cg-board><square class="last-move" style="left:0;top:0"></square></cg-board></cg-container></div>
+<div class="hl-ref"></div><p>Body text. <a href="#">A link</a>.
 <span class="dim">Dim primary</span>. <span class="ref">Reference</span>.</p></body></html>`;
 
 const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'lt-')), {
@@ -59,6 +69,10 @@ const read = (page) =>
       link: cs('a').color,
       dim: cs('.dim').color,
       ref: cs('.ref').color,
+      board: getComputedStyle(document.querySelector('cg-board'), '::before').backgroundImage,
+      lastMove: cs('square.last-move').backgroundColor,
+      lastMoveImage: cs('square.last-move').backgroundImage,
+      hlRef: cs('.hl-ref').backgroundColor,
     };
   });
 
@@ -73,6 +87,9 @@ check('bg', got.bg, 'rgb(50, 52, 55)');
 check('text', got.text, 'rgb(209, 208, 197)');
 check('link', got.link, 'rgb(226, 183, 20)');
 check('derived --c-primary-dim follows theme', got.dim, got.ref);
+check('board is the themed SVG', got.board.startsWith('url("data:image/svg+xml'), true);
+check('last move uses the accent', got.lastMove, got.hlRef);
+check("horsey's last-move image removed", got.lastMoveImage, 'none');
 
 console.log('-- switch to serika (light) in the popup');
 const popup = await ctx.newPage();
@@ -84,6 +101,16 @@ check('html class', got.cls, 'light');
 check('bg', got.bg, 'rgb(225, 225, 227)');
 check('link darkened for contrast', got.link !== 'rgb(226, 183, 20)', true);
 if (shots) await page.screenshot({ path: join(shots, 'e2e-serika.png') });
+
+console.log('-- turn off Match board in the popup');
+await popup.uncheck('#match-board');
+await page.waitForFunction(
+  () => !getComputedStyle(document.querySelector('cg-board'), '::before').backgroundImage.startsWith('url("data:'),
+);
+got = await read(page);
+check("Lichess's own board back", got.board.endsWith('horsey.png")'), true);
+check('site colors still themed', got.bg, 'rgb(225, 225, 227)');
+await popup.check('#match-board');
 
 console.log('-- Lichess resets the html class');
 await page.evaluate(() => (document.documentElement.className = 'transp dark'));

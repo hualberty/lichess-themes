@@ -1,3 +1,4 @@
+import { boardCss } from '../src/board';
 import { isLight, toCss, toLichessVars } from '../src/mapping';
 import * as settings from '../src/settings';
 import { THEMES } from '../src/themes.generated';
@@ -66,21 +67,24 @@ export default defineContentScript({
     }
 
     const load = async () => {
-      const [on, id, good] = await Promise.all([
+      const [on, id, good, matchBoard, style] = await Promise.all([
         settings.enabled.getValue(),
         settings.themeId.getValue(),
         settings.good.getValue(),
+        settings.matchBoard.getValue(),
+        settings.boardStyle.getValue(),
       ]);
       const theme = THEMES[id] ?? THEMES[settings.themeId.fallback];
-      apply(
-        on && theme
-          ? { css: toCss(toLichessVars(theme, { good })), mode: isLight(theme) ? 'light' : 'dark' }
-          : null,
-      );
+      if (!on || !theme) return apply(null);
+      let css = toCss(toLichessVars(theme, { good }));
+      if (matchBoard) css += boardCss(theme, style);
+      apply({ css, mode: isLight(theme) ? 'light' : 'dark' });
     };
     await load();
     settings.enabled.watch(load);
     settings.themeId.watch(load);
     settings.good.watch(load);
+    settings.matchBoard.watch(load);
+    settings.boardStyle.watch(load);
   },
 });
