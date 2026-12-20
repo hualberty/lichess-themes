@@ -63,5 +63,9 @@ Source: https://github.com/hualberty/lichess-themes
 ## Images
 - Icon: `public/icon/128.png` (from `assets/icon.svg`, `node scripts/render-icons.mjs`).
 - Chrome small promo tile 440×280: `assets/promo-440x280.png`.
-- Screenshots: 1280×800 (Chrome; AMO accepts the same). 1–5 of them, on real
-  Lichess: e.g. a profile, a game with the matching board, the popup.
+- Screenshots (1280×800, usernames blurred), in upload order: `assets/screenshots/`
+  1. `1-game-clean.png`: a game with the matching board, no popup.
+  2. `2-homepage-popup.png`: the theme list with color previews.
+  3. `3-search.png`: searching themes.
+  4. `4-profile-green-gains.png`: a profile with "Green for rating gains" on.
+  5. `5-light-theme.png`: a light theme.
