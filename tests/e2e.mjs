@@ -104,7 +104,7 @@ if (shots) await page.screenshot({ path: join(shots, 'e2e-serika.png') });
 
 console.log('-- search in the popup');
 await popup.fill('#search', 'nord');
-const shown = await popup.$$eval('.theme', (rs) => rs.filter((r) => !r.hidden).map((r) => r.dataset.theme));
+const shown = await popup.$$eval('.theme', (rs) => rs.filter((r) => r.checkVisibility()).map((r) => r.dataset.theme));
 check('search shows only matches', shown.join(','), 'nord,nord_light');
 await popup.press('#search', 'Enter');
 await page.waitForFunction(() => document.documentElement.className === 'dark');

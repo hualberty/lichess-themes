@@ -12,6 +12,8 @@
 *::after {
   box-sizing: border-box;
 }
+[hidden] { display: none !important; }
+
 body {
   width: 300px;
   margin: 0;
