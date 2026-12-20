@@ -1,7 +1,7 @@
 # Lichess Themes — Plan
 
 A browser extension that applies Monkeytype themes to Lichess, with optional
-matching board and pieces.
+matching board.
 
 ## Why it's feasible
 
@@ -10,8 +10,6 @@ matching board and pieces.
 in lichess-org/lila. Many are derived from a few base colors with `color-mix()`,
 so overriding the base variables recolors most of the site.
 
-- Pieces are set through per-piece variables (`---white-pawn`, …) in `_pieces.scss`,
-  so recolored SVGs can be swapped in by setting those variables.
 - The board is a background image on `cg-board`. Highlights (`last-move`, `selected`,
   `check`, `move-dest`) are separate square classes in `board/_chessground.scss`.
 
@@ -36,9 +34,12 @@ so overriding the base variables recolors most of the site.
 or `subAlt`. Generated as an inline SVG, so no image files are needed.
 Last move = `main` at about 40% alpha, selected = `main`, check = `error` glow.
 
-**Pieces (optional):** one flat SVG piece set, filled per theme
-(white side = `text`, black side = `bg`, outline = `sub`). The set must have a
-license that allows modification.
+**Pieces: tried and dropped.** A recolored piece set (Lichess's cburnett, in
+the theme's text and background colors, or black pieces in the accent) was
+built and tested on real Lichess, then removed. Monkeytype has no pieces, so
+there's nothing to match; recoloring only made pieces less readable (a light
+accent made both sides near-white); and it replaced whatever piece set the
+player had chosen with one set. Players keep their own Lichess pieces.
 
 ## Architecture
 
@@ -54,7 +55,7 @@ license that allows modification.
 - **Light vs dark:** compute the luminance of `bg`. Build on top of Lichess's own
   dark or light base, so any variables we don't override still fit.
 - **Popup:** theme search, color-bubble previews, and toggles for
-  enable, match board, and match pieces.
+  enable, match board, and board style.
 
 ## Quality control
 
@@ -67,9 +68,9 @@ license that allows modification.
   text color; panels move toward the page color only when the theme's text is
   readable on its page (4.5:1) but not on its panels, and never so far that
   panels blend into the page.
-- **Build-time contrast report:** `text` vs `bg`, light vs dark squares, and
-  pieces vs squares, so mapping regressions show up. It informs tuning; it
-  doesn't hide themes.
+- **Build-time contrast report:** `text` vs `bg`, panels, links, and gain/loss
+  colors, so mapping regressions show up. It informs tuning; it doesn't hide
+  themes.
 - **Screenshot check:** Playwright loads a few Lichess pages (home, game,
   analysis) with a handful of themes and saves screenshots for review.
 
@@ -80,7 +81,7 @@ license that allows modification.
    (e.g. serika_dark, a light theme, a high-saturation theme).
 3. **Generator:** convert all themes and run the contrast report.
 4. **Matching board.**
-5. **Matching pieces.**
+5. ~~**Matching pieces.**~~ Built, then dropped (see above).
 6. **Popup polish**, then publish to the Chrome Web Store and Firefox Add-ons.
 
 ## Risks and open questions
@@ -92,5 +93,3 @@ license that allows modification.
   and credit Monkeytype.
 - **Lichess's rules:** cosmetic extensions are fine. Never add anything that
   could help with play (no engine output, no move hints).
-- **Choosing a piece set:** check the license of each Lichess piece set
-  before picking one.

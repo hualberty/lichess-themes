@@ -35,12 +35,10 @@ const pageHtml = `<!DOCTYPE html>
   square { position: absolute; width: 12.5%; height: 12.5%; }
   square.last-move { background-color: rgb(155 199 0 / 0.41); }
   body[data-board='horsey'] .is2d square.last-move:not(.move-dest) { background: url(horsey.last-move.png); }
-  piece { position: absolute; width: 12.5%; height: 12.5%; background-size: cover; }
-  .is2d .pawn.white { background-image: var(---white-pawn); }
   .hl-ref { background-color: color-mix(in srgb, #e2b714 45%, transparent); }
 </style></head>
-<body data-board="horsey" style="---white-pawn: url(cburnett-wP.svg)"><h1>Lichess stand-in</h1>
-<div class="is2d"><cg-container><cg-board><square class="last-move" style="left:0;top:0"></square><piece class="white pawn"></piece></cg-board></cg-container></div>
+<body data-board="horsey"><h1>Lichess stand-in</h1>
+<div class="is2d"><cg-container><cg-board><square class="last-move" style="left:0;top:0"></square></cg-board></cg-container></div>
 <div class="hl-ref"></div><p>Body text. <a href="#">A link</a>.
 <span class="dim">Dim primary</span>. <span class="ref">Reference</span>.</p></body></html>`;
 
@@ -75,7 +73,6 @@ const read = (page) =>
       lastMove: cs('square.last-move').backgroundColor,
       lastMoveImage: cs('square.last-move').backgroundImage,
       hlRef: cs('.hl-ref').backgroundColor,
-      piece: cs('piece').backgroundImage,
     };
   });
 
@@ -93,7 +90,6 @@ check('derived --c-primary-dim follows theme', got.dim, got.ref);
 check('board is the themed SVG', got.board.startsWith('url("data:image/svg+xml'), true);
 check('last move uses the accent', got.lastMove, got.hlRef);
 check("horsey's last-move image removed", got.lastMoveImage, 'none');
-check('piece is recolored', got.piece.startsWith('url("data:image/svg+xml'), true);
 
 console.log('-- switch to serika (light) in the popup');
 const popup = await ctx.newPage();
@@ -115,12 +111,6 @@ got = await read(page);
 check("Lichess's own board back", got.board.endsWith('horsey.png")'), true);
 check('site colors still themed', got.bg, 'rgb(225, 225, 227)');
 await popup.check('#match-board');
-
-console.log('-- turn off Match pieces in the popup');
-await popup.uncheck('#match-pieces');
-await page.waitForFunction(() => !getComputedStyle(document.querySelector('piece')).backgroundImage.startsWith('url("data:'));
-check("Lichess's own piece back", (await read(page)).piece.endsWith('cburnett-wP.svg")'), true);
-await popup.check('#match-pieces');
 
 console.log('-- Lichess resets the html class');
 await page.evaluate(() => (document.documentElement.className = 'transp dark'));

@@ -4,8 +4,8 @@ A browser extension that brings [Monkeytype](https://monkeytype.com) themes to
 [Lichess](https://lichess.org). See [PLAN.md](PLAN.md) for the design and roadmap.
 
 **Status:** milestone 5. All 187 Monkeytype themes, picked from a popup, with an
-optional matching board (neutral or accent style) and matching pieces (theme or
-accent style).
+optional matching board (neutral or accent style). Pieces stay whatever set you
+picked on Lichess.
 
 ## Try it
 
@@ -48,9 +48,6 @@ the theme is injected and wins, not how real Lichess pages look.
   theme's own text contrast.
 - `src/board.ts`: the matching 2D board: square colors drawn as an inline SVG,
   plus highlight and coordinate colors. 3D boards are left alone.
-- `src/pieces.ts`: matching 2D pieces: Lichess's default cburnett set
-  (`assets/pieces/cburnett`, GPLv2+, by Colin M.L. Burnett) recolored from the
-  theme. 3D pieces are left alone.
 - `entrypoints/content.ts`: injects the result into lichess.org before the page
   paints. It caches the last theme in the page's localStorage so it can apply
   it immediately, before the extension's settings finish loading.
@@ -60,5 +57,4 @@ After changing settings in the popup, open Lichess pages update right away.
 
 ## License
 
-GPL-3.0-or-later. Theme colors come from Monkeytype, which is GPL-3.0. Piece
-images are cburnett by Colin M.L. Burnett, GPLv2 or later.
+GPL-3.0-or-later. Theme colors come from Monkeytype, which is GPL-3.0.
