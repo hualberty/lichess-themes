@@ -36,10 +36,15 @@ colors come from Monkeytype (GPL-3.0); this extension is GPL-3.0 too.
 Source: https://github.com/hualberty/lichess-themes
 
 ## Category
-- Chrome: Make Chrome Yours > Appearance (or "Workflow & Planning" if not offered).
+- Chrome: Make Chrome Yours > Functionality & UI. Language: English.
 - AMO: Appearance.
 
-## Chrome privacy tab
+## Chrome URLs (Store listing tab, "Additional fields")
+- Official URL: leave empty (needs a site verified in Google Search Console).
+- Homepage URL: https://github.com/hualberty/lichess-themes
+- Support URL: https://github.com/hualberty/lichess-themes/issues
+
+## Chrome privacy tab (the "Privacy" page in the dashboard's left menu)
 - **Single purpose:** Restyles lichess.org with color themes adapted from Monkeytype.
 - **storage permission:** Saves the user's settings (chosen theme, board options, on/off).
 - **Host access (lichess.org, via the content script):** Adds the theme's stylesheet to
@@ -61,7 +66,11 @@ Source: https://github.com/hualberty/lichess-themes
 - **Privacy policy:** paste PRIVACY.md.
 
 ## Images
-- Icon: `public/icon/128.png` (from `assets/icon.svg`, `node scripts/render-icons.mjs`).
+- Store icon: `assets/store-icon-128.png` (96×96 artwork with 16 px transparent
+  padding, per the store's guidelines). Made with the other icons by
+  `node scripts/render-icons.mjs`.
+- Marquee promo tile (1400×560): optional, only used if Google features the
+  extension. Skipped.
 - Chrome small promo tile 440×280: `assets/promo-440x280.png`.
 - Screenshots (1280×800, usernames blurred), in upload order: `assets/screenshots/`
   1. `1-game-clean.png`: a game with the matching board, no popup.

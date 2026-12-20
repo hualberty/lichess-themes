@@ -11,4 +11,9 @@ for (const size of [16, 32, 48, 96, 128]) {
   await page.screenshot({ path: `public/icon/${size}.png`, omitBackground: true });
   await page.close();
 }
+// Chrome Web Store listing icon: 96×96 artwork centered in 128×128 with
+// transparent padding, as the store's image guidelines ask.
+const store = await browser.newPage({ viewport: { width: 128, height: 128 } });
+await store.setContent(`<style>*{margin:0}svg{display:block;width:96px;height:96px;margin:16px}</style>${svg}`);
+await store.screenshot({ path: 'assets/store-icon-128.png', omitBackground: true });
 await browser.close();
