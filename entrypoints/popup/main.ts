@@ -68,6 +68,7 @@ function select(id: string) {
   cssNote.hidden = !THEMES[id]?.hasCss;
   paintPopup(THEMES[id]!);
   void settings.themeId.setValue(id);
+  clearTimeout(hoverTimer);
   previewing = id; // the page will show it anyway once the setting saves
 }
 
@@ -93,11 +94,20 @@ async function preview(id: string | null) {
   }
   port?.postMessage({ id: previewing });
 }
+// Wait until the mouse rests on a row, so sweeping across the list doesn't
+// flash every theme it passes. Leaving the list restores the saved theme at once.
+const PREVIEW_DELAY_MS = 250;
+let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 list.addEventListener('mouseover', (e) => {
   const row = (e.target as HTMLElement).closest<HTMLElement>('.theme');
-  if (row) void preview(row.dataset.theme!);
+  if (!row) return;
+  clearTimeout(hoverTimer);
+  hoverTimer = setTimeout(() => void preview(row.dataset.theme!), PREVIEW_DELAY_MS);
 });
-list.addEventListener('mouseleave', () => void preview(null));
+list.addEventListener('mouseleave', () => {
+  clearTimeout(hoverTimer);
+  void preview(null);
+});
 
 const visibleRows = () => [...rows.values()].filter((r) => !r.hidden);
 
