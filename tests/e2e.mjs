@@ -121,7 +121,7 @@ const hoverPopup = await ctx.newPage();
 await hoverPopup.goto(`chrome-extension://${extId}/popup.html`);
 await page.bringToFront(); // the popup previews the tab you're looking at
 await hoverPopup.hover('[data-theme="dracula"]');
-await page.waitForTimeout(100);
+await page.waitForTimeout(200);
 check('no preview before the delay', (await read(page)).bg, 'rgb(225, 225, 227)');
 await bodyBg('rgb(40, 42, 54)');
 check('hovering dracula previews it', (await read(page)).cls, 'dark');
