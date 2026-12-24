@@ -3,7 +3,10 @@
 A browser extension that brings [Monkeytype](https://monkeytype.com) themes to
 [Lichess](https://lichess.org). See [PLAN.md](PLAN.md) for the design and roadmap.
 
-**Status:** 1.0.0, ready for the stores (see `docs/store-listing.md`). All 187
+**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/lichess-themes/ljfkjelnkijnghmafehiglomjbkkllik) ·
+[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/lichess-themes/)
+
+**Status:** 1.0.0, published. All 187
 Monkeytype themes, picked from a searchable popup that previews each theme's
 colors (hover a theme to preview it on the page), with an optional matching
 board (neutral or accent style). Pieces stay whatever set you picked on Lichess.
